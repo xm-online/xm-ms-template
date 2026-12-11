@@ -24,12 +24,20 @@ public class ApplicationProperties extends XmCommonsApplicationProperties {
     private String kafkaSystemTopic;
     private String kafkaSystemQueue;
     private Integer kafkaMetadataMaxAge;
+    private Retry retry;
     private KafkaHealth kafkaHealth;
     private ConfigFetchAll configFetchAll;
 
     @Data
     public static class KafkaHealth {
         private Boolean enabled;
+    }
+
+    @Data
+    public static class Retry {
+        private int maxAttempts;
+        private long delay;
+        private int multiplier;
     }
 
     @Data
