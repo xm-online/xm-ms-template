@@ -61,6 +61,8 @@ management:
       application: ${spring.application.name}
 
 spring:
+  liquibase:
+    change-log: classpath:config/liquibase/master.xml
   main:
     allow-bean-definition-overriding: true
     web-application-type: servlet
