@@ -61,6 +61,8 @@ management:
       application: ${spring.application.name}
 
 spring:
+  liquibase:
+    change-log: classpath:config/liquibase/master.xml
   main:
     allow-bean-definition-overriding: true
     web-application-type: servlet
@@ -243,6 +245,10 @@ application:
   kafka-system-topic: system_topic
   kafka-system-queue: system_queue
   kafka-metadata-max-age: 60000 #in milliseconds
+  retry:
+    max-attempts: 3
+    delay: 1000 #in milliseconds
+    multiplier: 2
   kafkaHealth:
     enabled: true
   config-fetch-all:
